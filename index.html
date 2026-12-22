@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a31">
+  <meta name="description" content="SSC 2027 study tracker and focus timer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>MY SSC JOURNEY 2027</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#17243b;--panel2:#1d3557;--ink:#f8fafc;--muted:#aab8cf;--blue:#93c5fd;--green:#86efac;--line:#30415d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+    header{padding:22px 18px 18px;background:linear-gradient(140deg,#1d3557,#17243b);border-radius:0 0 24px 24px}
+    .brand{font-size:12px;letter-spacing:1.5px;color:#bfdbfe;font-weight:800}.hero{font-size:25px;font-weight:850;margin:8px 0}.sub{font-size:13px;color:#d6e3f7}
+    main{max-width:680px;margin:auto;padding:16px 15px 90px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
+    .stat strong{display:block;font-size:22px;margin-top:4px}.muted{color:var(--muted);font-size:13px}
+    h2{font-size:18px;margin:7px 0 12px}.progress{height:9px;background:#334155;border-radius:99px;overflow:hidden;margin:12px 0 7px}.bar{height:100%;background:var(--green);width:0%;transition:width .2s}
+    .task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:21px;height:21px;accent-color:#86efac}.taskname{font-weight:650}.mins{font-size:12px;color:var(--muted);margin-top:3px}
+    button{border:0;border-radius:13px;padding:12px 15px;font-weight:750;background:var(--blue);color:#10213a;font-size:14px}
+    button.secondary{background:#293a56;color:var(--ink);border:1px solid #40516b}button:disabled{opacity:.5}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.timer{font-size:54px;font-weight:850;text-align:center;letter-spacing:2px;margin:16px 0}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#121e33;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:3}
+    nav button{background:transparent;color:var(--muted);flex:1;max-width:180px}nav button.active{background:#263d60;color:white}
+    .page{display:none}.page.active{display:block}.note{font-size:12px;color:var(--muted);line-height:1.55}.date{color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">YOUR SSC 2027 COMPANION</div>
+  <div class="hero">MY SSC JOURNEY 2027 🎓</div>
+  <div class="sub">আজকের ছোট অগ্রগতি, আগামী দিনের সাফল্য।</div>
+</header>
+<main>
+  <section id="home" class="page active">
+    <div class="card">
+      <div class="muted">আজকের প্রস্তুতি</div>
+      <h2 id="greeting">চলো, আজকের লক্ষ্য পূরণ করি!</h2>
+      <div class="date" id="today"></div>
+      <div class="progress"><div class="bar" id="homeBar"></div></div>
+      <div class="muted" id="homeProgress">০ / ৮ কাজ সম্পন্ন</div>
+    </div>
+    <div class="stats">
+      <div class="card stat"><div class="muted">পড়া হয়েছে</div><strong id="minutesStat">০ মিনিট</strong></div>
+      <div class="card stat"><div class="muted">সম্পন্ন</div><strong id="percentStat">০%</strong></div>
+    </div>
+    <div class="card">
+      <h2>আজকের ফোকাস</h2>
+      <p class="muted">গণিত ও পদার্থবিজ্ঞানে বাড়তি মনোযোগ দাও। ভুলগুলো লিখে রাখো এবং নিয়মিত রিভিশন করো।</p>
+      <button onclick="showPage('tracker')">আজকের পড়ার তালিকা খুলুন</button>
+    </div>
+    <div class="card">
+      <h2>মনে রাখবে</h2>
+      <p class="muted">একদিনে সব শেষ করতে হবে না। নিয়মিত অল্প অল্প করে এগিয়ে যাও, পর্যাপ্ত ঘুম ও বিশ্রামও জরুরি।</p>
+    </div>
+  </section>
+
+  <section id="tracker" class="page">
+    <div class="card">
+      <h2>দৈনিক স্টাডি ট্র্যাকার</h2>
+      <div class="date" id="trackerDate"></div>
+      <div class="progress"><div class="bar" id="trackerBar"></div></div>
+      <div class="muted" id="trackerProgress">০ / ৮ সম্পন্ন</div>
+      <div id="tasks"></div>
+      <div class="actions">
+        <button class="secondary" onclick="resetToday()">আজকের তালিকা রিসেট</button>
+      </div>
+    </div>
+    <p class="note">তোমার চেকলিস্ট এই ফোনের ব্রাউজারে সংরক্ষিত থাকবে। ব্রাউজারের ডেটা মুছে ফেললে সংরক্ষিত অগ্রগতি হারাতে পারে।</p>
+  </section>
+
+  <section id="focus" class="page">
+    <div class="card">
+      <h2 style="text-align:center">FOCUS TIMER</h2>
+      <div class="timer" id="clock">25:00</div>
+      <p class="muted" style="text-align:center">২৫ মিনিট মনোযোগ • ৫ মিনিট বিরতি</p>
+      <div class="actions" style="justify-content:center">
+        <button id="startBtn" onclick="toggleTimer()">শুরু</button>
+        <button class="secondary" onclick="resetTimer()">রিসেট</button>
+        <button class="secondary" onclick="setBreak()">৫ মিনিট বিরতি</button>
+      </div>
+      <p class="note" style="margin-top:14px;text-align:center">টাইমার চালু থাকলে এই পেজ খোলা থাকা অবস্থায় সময় গুনবে।</p>
+    </div>
+  </section>
+</main>
+<nav>
+  <button class="active" data-page="home" onclick="showPage('home')">⌂ হোম</button>
+  <button data-page="tracker" onclick="showPage('tracker')">✓ ট্র্যাকার</button>
+  <button data-page="focus" onclick="showPage('focus')">◷ ফোকাস</button>
+</nav>
+<script>
+const tasks=[["গণিত",60],["পদার্থবিজ্ঞান",50],["রসায়ন",35],["জীববিজ্ঞান",35],["ইংরেজি",30],["বাংলা",20],["ICT / অন্যান্য",20],["রিভিশন",20]];
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+const key=()=>`ssc2027-${todayKey()}`;
+let done=loadDone(), seconds=1500, interval=null;
+function loadDone(){try{return JSON.parse(localStorage.getItem(key()))||Array(8).fill(false)}catch(e){return Array(8).fill(false)}}
+function save(){localStorage.setItem(key(),JSON.stringify(done));render()}
+function bn(n){return Number(n).toLocaleString("bn-BD")}
+function render(){
+ const count=done.filter(Boolean).length, mins=tasks.reduce((s,t,i)=>s+(done[i]?t[1]:0),0), pct=Math.round(count/8*100);
+ document.getElementById("today").textContent=new Date().toLocaleDateString("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ document.getElementById("trackerDate").textContent=document.getElementById("today").textContent;
+ document.getElementById("homeBar").style.width=pct+"%";document.getElementById("trackerBar").style.width=pct+"%";
+ document.getElementById("homeProgress").textContent=`${bn(count)} / ৮ কাজ সম্পন্ন`;
+ document.getElementById("trackerProgress").textContent=`${bn(count)} / ৮ সম্পন্ন • ${bn(mins)} মিনিট`;
+ document.getElementById("minutesStat").textContent=bn(mins)+" মিনিট";
+ document.getElementById("percentStat").textContent=bn(pct)+"%";
+ document.getElementById("tasks").innerHTML=tasks.map((t,i)=>`<label class="task"><input type="checkbox" ${done[i]?"checked":""} onchange="toggleTask(${i},this.checked)"><span><div class="taskname">${t[0]}</div><div class="mins">${bn(t[1])} মিনিট</div></span></label>`).join("");
+}
+function toggleTask(i,v){done[i]=v;save()}
+function resetToday(){if(confirm("আজকের সব চেকলিস্ট রিসেট করবে?")){done=Array(8).fill(false);save()}}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id))}
+function drawClock(){document.getElementById("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById("startBtn").textContent="আবার শুরু"}else{document.getElementById("startBtn").textContent="বিরতি";interval=setInterval(()=>{if(seconds>0){seconds--;drawClock()}else{clearInterval(interval);interval=null;document.getElementById("startBtn").textContent="শুরু";alert("সময় শেষ! একটু বিরতি নাও।")}},1000)}}
+function resetTimer(){if(interval)clearInterval(interval);interval=null;seconds=1500;drawClock();document.getElementById("startBtn").textContent="শুরু"}
+function setBreak(){if(interval)clearInterval(interval);interval=null;seconds=300;drawClock();document.getElementById("startBtn").textContent="শুরু"}
+render();drawClock();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
